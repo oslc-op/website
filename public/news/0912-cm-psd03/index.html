@@ -174,11 +174,9 @@ PSD 03</a>.</p>
   <div id="discourse-comments" class="discourse-comments"></div>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
   <script type="text/javascript">
-    var discourseEmbedUrl = window.location.href;
-    console.info(discourseEmbedUrl)
     DiscourseEmbed = { 
       discourseUrl: 'https://forum.open-services.net/', 
-      discourseEmbedUrl: discourseEmbedUrl 
+      discourseEmbedUrl: window.location.origin + window.location.pathname
     };
 
     (function () {
