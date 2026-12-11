@@ -1,37 +1,40 @@
-name: Deploy to DO
+name: Deploy
 
 on:
   push:
-    branches: [master]
+    branches: [master, main, master]
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+permissions:
+  contents: write
+
 jobs:
-  # This workflow contains a single job called "build"
   build:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
-
+    concurrency:
+      group: ${{ github.ref }}
+      cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v2
+      # - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+      #   with:
+      #     config: ${{ vars.PERMISSIONS_CONFIG }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0 # Fetch all history for .GitInfo and .Lastmod
-
+          persist-credentials: true
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # 3.3.0
         with:
-          hugo-version: "0.75.1"
+          hugo-version: "0.148.2"
           # extended: true
-
       - name: Set up SSH
-        uses: webfactory/ssh-agent@v0.4.1
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 #v0.10.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-
       - name: Hugo Deploy
         run: |
           git config --global user.email "webmaster@open-services.net"
           git config --global user.name "GH Deploy Action"
           # just a test
-          ssh -o "StrictHostKeyChecking=no" root@open-services.net 'cd /var/www/oslc.co ; git log --name-status HEAD^..HEAD'
-          ./deploy.sh
+          ssh -o "StrictHostKeyChecking=no" -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_PRINCIPAL }} 'cd /var/www/oslc.co ; git log --name-status HEAD^..HEAD'
+          ./deploy.sh ${{ secrets.SSH_PRINCIPAL }} ${{ secrets.SSH_PORT }}

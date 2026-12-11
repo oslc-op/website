@@ -1,33 +1,29 @@
-# This is a basic workflow to help you get started with Actions
-
 name: CI
 
-# Controls when the action will run. Triggers the workflow on push or pull request
-# events but only for the master branch
 on:
   push:
-    branches: [master]
+    branches: [master, main, trunk]
   pull_request:
-    branches: [master]
+    branches: [master, main, trunk]
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+permissions: {}
+
 jobs:
-  # This workflow contains a single job called "build"
   build:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v2
+      # - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+      #   with:
+      #     config: ${{ vars.PERMISSIONS_CONFIG }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0 # Fetch all history for .GitInfo and .Lastmod
-
+          persist-credentials: false
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # 3.3.0
         with:
-          hugo-version: "0.75.1"
+          hugo-version: "0.148.2"
           # extended: true
-
       - name: Build
         run: hugo -b http://open-services.net/ -t oslc

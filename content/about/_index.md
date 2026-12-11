@@ -43,13 +43,12 @@ These two groups ensure that all OSLC stakeholders have a voice in decisions aff
 
 ## Project Governing Board (PGB)
 
-The Project Governing Board provides top-level guidance and strategic direction for OSLC. The Board includes those representatives from OSLC Sponsors that have committed to the [Entity Contributor Licensing Agreement](https://www.oasis-open.org/resources/projects/cla/projects-entity-cla). [Learn how to join the OSLC Project Governing Board](mailto:communications@oasis-open.org).
+The Project Governing Board provides top-level guidance and strategic direction for OSLC. The Board includes those representatives from OSLC Sponsors that have committed to the Entity Contributor Licensing Agreement. [Learn how to join the OSLC Project Governing Board](mailto:communications@oasis-open.org).
 
 Current PGB members:
 
-- Jim Amsden (co-chair, IBM)
-- Andrew Berezovskyi (co-chair, KTH Royal Institute of Technology)
-- Axel Reichwein (Koneksys)
+- Jim Amsden (chair, MID)
+- Ernest Mah (IBM)
 
 ## Technical Steering Committee (TSC)
 
@@ -57,25 +56,40 @@ The TSC directs the day-to-day technical activities of OSLC. TSC members include
 
 Current TSC members:
 
-- Jim Amsden (co-chair, IBM)
-- Andrew Berezovskyi (co-chair, KTH Royal Institute of Technology)
-- Axel Reichwein (Koneksys)
+- Jim Amsden (co-chair, MID-AG)
+- Jad El-khoury (co-chair, Lynxwork)
+- Eran Gery (Sodius-Willert)
+- Ernest Mah (IBM)
+- Jim Gammon (RTX)
+- Adam Suber (RTX)
+- Mara Busby (RTX)
+- Partrick Ollerton (PTC)
+- Ed Gentry (Siemens)
+- Tomas Vileniniskis (Dessault Systems)
+- Christoph Bergner (MID-AG)
+- Tanu Jolly (PTC)
+- Robert Baillargeon (SodiusWillert)
+- Andrew Berezovskyi (KTH)
+- Martin Ulrich (Bosch)
+- Cory Casanave (Model Driven Solutions)
+- Krishnan Srinivasan (Siemens)
+- Saiganesh Ramani (Siemens)
+- Xaymara Parez (Raytheon)
+- Thomas Roth (Siemens)
 
 """
 
 sponsors_title = "Sponsors"
 sponsors_subtitle = ""
 sponsors_body = """
-The OSLC Open Project relies on its Sponsors to fund development of the interoperability standards and open source tools that their organizations and customers depend on. Support for the OSLC Open Project is provided by these organizations. Organizations that have committed to the [OSLC Entity Contributor Licensing Agreement](https://www.oasis-open.org/resources/projects/cla/projects-entity-cla) are listed [here](https://www.oasis-open.org/resources/projects/cla/projects-view-entity-cla). [Learn how to become an OSLC Sponsor.](mailto:communications@oasis-open.org)
+The OSLC Open Project relies on its Sponsors to fund development of the interoperability standards and open source tools that their organizations and customers depend on. Support for the OSLC Open Project is provided by these organizations. Organizations that have committed to the [OSLC Entity Contributor Licensing Agreement](https://www.oasis-open.org/open-projects/cla/) are listed [here](https://community.oasis-open.org/s/searchdirectory?id=a233l0000038IIo). [Learn how to become an OSLC Sponsor.](mailto:communications@oasis-open.org)
 
 """
 
 sponsors_img_list = [
-  "accenture_logo.png",
-  "boeing_logo.png",
-  "dassault_logo.png",
   "ibm_logo.png",
-  "koneksys_logo.png"
+  "mid-logo.png"
+  
 ]
 
 sponsors_img_size = [
@@ -90,7 +104,6 @@ sponsors_img_size = [
 sponsors_others_list = [
   "Austrian Institute of Technology",
   "Axel Reichwein",
-  "Bank of America",
   "Cisco Systems",
   "Ericsson",
   "Fujitsu Limited",
@@ -149,7 +162,7 @@ faq_answers = [
 
   "OSLC defines a set of application integration capabilities based on HTTP, RDF and LDP. Microservices represent an architectural style that factors applications into loosely coupled services that implement business capabilities. This is not a new concept. The ideas of maximizing functional cohesion and minimizing coupling in order to support efficient and effective development, maintenance and reuse of application components is the foundation of modern software engineering disciplines. Microservices are often build on the WWW REST architecture, and have become a popular way of developing RESTful applications. OSLC clients and servers assembled into toolchains that implement different, but related domains could be seen as assemblies of microservices. For example, a Requirements Management server could be connected with a Change Management server in a tool chain. Each of these servers could be considered to provide microservices that enable the integration in order to determine the work required to implement requirements.",
 
-  "A SPARQL endpoint is provided by a REST server that supports the execution of SQPARL queries and returns the query results either constructed RDF graphs or result sets in a standard format. OSLC also supports a query capability, but is not coupled directly to SPARQL. OSLC query was intended to specify a simple, easy to implement, reasonably efficient to execute query language that could be adapted to many different data sources including SQL, and RDF data sources supporting SPARQL. That is, OSLC query capability is meant to be data source independent, and therefore enabling query across different data sources, including those that support SPARQL.",
+  "A SPARQL endpoint is provided by a REST server that supports the execution of SPARQL queries and returns the query results either constructed RDF graphs or result sets in a standard format. OSLC also supports a query capability, but is not coupled directly to SPARQL. OSLC query was intended to specify a simple, easy to implement, reasonably efficient to execute query language that could be adapted to many different data sources including SQL, and RDF data sources supporting SPARQL. That is, OSLC query capability is meant to be data source independent, and therefore enabling query across different data sources, including those that support SPARQL.",
 
   "RDF is a family of W3C standards and a general, standard method for describing information implemented as web resources. Some of W3C standards describe specific serialization formats of RDF resources including RDF/XML, Turtle, N-Triples, N-Quads, and Notation3. JSON is the standard, human readable, text representation of JavaScript objects. So RDF and JSON are similar in that both can be human readable text representations of information. However RDF is based on mathematical relations in the form of (subject, predicate, object) triples. JSON is structured name/value pairs that are very easy to parse and consume. Fortunately these two technologies come together since JSON-LD is a standard serialization format for RDF using JSON.",
 

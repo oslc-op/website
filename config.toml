@@ -1,12 +1,21 @@
 baseURL = "//open-services.net"
 languageCode = "en-us"
 title = "OSLC - Open Services for Lifecycle Collaboration"
+ignoreLogs = ['warning-goldmark-raw-html']
 theme = "oslc"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
 layoutDir = "partials"
 disableLiveReload = false
 watch = true
 uglyURL = true
-paginate = 15
+[pagination]
+    pagerSize = 15
 relativeURLs = true
 
 disqusShortname = "yourdiscussshortname"
@@ -27,32 +36,42 @@ disqus_url = ""
     weight = 1
 
 [[menu.main]]
-    name = "Specs"
-    identifier = "specifications"
-    url  = "/specifications"
+    name = "Get started"
+    url  = "https://oslc.github.io/developing-oslc-applications/"
     weight = 3
 
 [[menu.main]]
-    name = "Resources"
-    url  = "/resources/"
-    weight = 4
+    name = "Specs"
+    identifier = "specifications"
+    url  = "/specifications"
+    weight = 5
 
 [[menu.main]]
     name = "News"
     url  = "/news/"
-    weight = 5
+    weight = 7
+
+[[menu.main]]
+    name = "Resources"
+    url  = "/resources/"
+    weight = 9
 
 [[menu.main]]
     name = "About"
     identifier = "about"
     url  = "/about"
-    weight = 2
-
+    weight = 11
 
 [[menu.main]]
     name = "Contribute"
     url  = "/contribute/"
-    weight = 7
+    weight = 13
+
+[[menu.main]]
+    name = "OSLCFest"
+    url  = "https://oslcfest.open-services.net/"
+    weight = 15
+
 
 # Top bar social links menu
 
@@ -62,18 +81,18 @@ disqus_url = ""
     url = "https://github.com/oslc-op"
     pre = "<i class='fa fa-2x fa-github'></i>"
 
-[[menu.topbar]]
-    weight = 2
-    name = "Twitter"
-    url = "http://twitter.com/oslcNews"
-    pre = "<i class='fa fa-2x fa-twitter'></i>"
+# [[menu.topbar]]
+#     weight = 2
+#     name = "Twitter"
+#     url = "http://twitter.com/oslcNews"
+#     pre = "<i class='fa fa-2x fa-twitter'></i>"
 
  [params]
 
     # Google Maps API key (if not set will default to not passing a key.)
     googleMapsApiKey = ""
 
-    # Style options: default (light-blue), blue, green, marsala, pink, red, turquoise, violet
+    # Style options: default (light-blue), blue, green, marsala, pink, red, turquoise, violet
     style = "oslc"
 
     # Since this template is static, the contact form uses www.formspree.io as a
@@ -88,19 +107,20 @@ disqus_url = ""
     # - click the confirm link in the email from www.formspree.io
     # - you're done. Happy mailing!
     #
-    # Enable the contact form by entering your Formspree.io email
+    # Enable the contact form by entering your Formspree.io email
     email = "your@email.com"
 
     about_us = "<p>An open community building practical specifications for integrating data.</p>"
-    copyright = "Copyright (c) 2017 OSLC; all rights reserved."
+    copyright = "Copyright (c) 2025 OSLC; all rights reserved."
 
     # Format dates with Go's time formatting
     date_format = "January 2, 2006"
 
     logo = "/img/logo.png"
+    summaryLength = 160
 
 [Permalinks]
-    news = "/news/:filename/"
+    news = "/news/:contentbasename/"
 
 # Enable or disable top bar with social icons
 [params.topbar]

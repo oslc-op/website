@@ -2,29 +2,32 @@
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns:dcterms="http://purl.org/dc/terms/"
     xmlns:vs="http://www.w3.org/2003/06/sw-vocab-status/ns#"
-    xmlns:oslc="http://open-services.net/ns/core#"
     xmlns:owl="http://www.w3.org/2002/07/owl#"
     xmlns:oslc_config="http://open-services.net/ns/config#"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-    xmlns:vann="http://purl.org/vocab/vann/"
-    xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+    xmlns:vann="http://purl.org/vocab/vann/">
   <owl:Ontology rdf:about="http://open-services.net/ns/config#">
-    <dcterms:dateCopyrighted>2012-2015</dcterms:dateCopyrighted>
-    <dcterms:license>TBD</dcterms:license>
-    <dcterms:source rdf:resource="http://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/config/config-vocab.ttl"/>
+    <dcterms:dateCopyrighted>2012-2023</dcterms:dateCopyrighted>
+    <dcterms:title>OSLC Configuration Management vocabulary</dcterms:title>
+    <dcterms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date"
+    >2023-07-23</dcterms:issued>
+    <dcterms:isPartOf rdf:resource="https://docs.oasis-open-projects.org/oslc-op/config/v1.0/os/oslc-config-mgt.html"/>
+    <dcterms:hasVersion>PS</dcterms:hasVersion>
     <vann:preferredNamespacePrefix>oslc_config</vann:preferredNamespacePrefix>
     <rdfs:label>OSLC Configuration Management vocabulary</rdfs:label>
+    <dcterms:publisher rdf:resource="https://open-services.net/about/"/>
+    <dcterms:source rdf:resource="https://docs.oasis-open-projects.org/oslc-op/config/v1.0/os/config-vocab.ttl"/>
     <dcterms:description>The OSLC Configuration Management vocabulary defines terms for versioned resources and configurations of those versioned resources.</dcterms:description>
-    <dcterms:title>OSLC Configuration Management vocabulary</dcterms:title>
+    <dcterms:license rdf:resource="http://www.apache.org/licenses/LICENSE-2.0"/>
   </owl:Ontology>
-  <rdfs:Class rdf:about="http://open-services.net/ns/config#VersionResource">
-    <rdfs:comment>This type is used as a marker for any version resource.</rdfs:comment>
-    <rdfs:label>VersionResource</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
-  </rdfs:Class>
   <rdfs:Class rdf:about="http://open-services.net/ns/config#ConfigurationSettings">
     <rdfs:comment>Information about settings and preferences for a Configuration Management service.</rdfs:comment>
     <rdfs:label>ConfigurationSettings</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://open-services.net/ns/config#VersionResource">
+    <rdfs:comment>This type is used as a marker for any version resource.</rdfs:comment>
+    <rdfs:label>VersionResource</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
   </rdfs:Class>
   <rdfs:Class rdf:about="http://open-services.net/ns/config#PersonalConfiguration">
@@ -35,14 +38,14 @@
     <rdfs:label>PersonalConfiguration</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
   </rdfs:Class>
-  <rdfs:Class rdf:about="http://open-services.net/ns/config#Contribution">
-    <rdfs:comment>A contribution represents the contribution of one configuration to another.</rdfs:comment>
-    <rdfs:label>Contribution</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
-  </rdfs:Class>
   <rdfs:Class rdf:about="http://open-services.net/ns/config#UnboundSelections">
     <rdfs:comment>An indicator that a set of selections are as-yet unbound concept resources as opposed to bound version resources.</rdfs:comment>
     <rdfs:label>UnboundSelections</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://open-services.net/ns/config#Contribution">
+    <rdfs:comment>A contribution represents the contribution of one configuration to another.</rdfs:comment>
+    <rdfs:label>Contribution</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
   </rdfs:Class>
   <rdfs:Class rdf:about="http://open-services.net/ns/config#RemoveAll">
@@ -75,7 +78,7 @@
     <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
   </rdfs:Class>
   <rdfs:Class rdf:about="http://open-services.net/ns/config#Baseline">
-    <rdfs:comment>An immutable configuration, with immutable contributions and immutable selections of immutable resources. All contributions to this configuration MUST be baselines.</rdfs:comment>
+    <rdfs:comment>An immutable configuration with immutable selections of immutable resources, with immutable contributions that are themselves baselines.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://open-services.net/ns/config#Configuration"/>
     <rdfs:label>Baseline</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
@@ -149,15 +152,15 @@
     <rdfs:label>overrides</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
   </rdf:Property>
-  <rdf:Property rdf:about="http://open-services.net/ns/config#configurationSettings">
-    <rdfs:comment>A reference to information about settings and preferences for a Configuration Management service.</rdfs:comment>
-    <rdfs:label>configurationSettings</rdfs:label>
-    <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
-  </rdf:Property>
   <rdf:Property rdf:about="http://open-services.net/ns/config#selections">
     <rdfs:comment>A reference to a Selections resource.</rdfs:comment>
     <rdfs:range rdf:resource="http://open-services.net/ns/config#Selections"/>
     <rdfs:label>selections</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://open-services.net/ns/config#configurationSettings">
+    <rdfs:comment>A reference to information about settings and preferences for a Configuration Management service.</rdfs:comment>
+    <rdfs:label>configurationSettings</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
   </rdf:Property>
   <rdf:Property rdf:about="http://open-services.net/ns/config#progressMessage">
@@ -212,6 +215,11 @@
   <rdf:Property rdf:about="http://open-services.net/ns/config#contributionOrder">
     <rdfs:comment>The ordering value for a contribution.</rdfs:comment>
     <rdfs:label>contributionOrder</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://open-services.net/ns/config#release">
+    <rdfs:comment>A reference to a resource representing a release.</rdfs:comment>
+    <rdfs:label>release</rdfs:label>
     <rdfs:isDefinedBy rdf:resource="http://open-services.net/ns/config#"/>
   </rdf:Property>
   <rdf:Property rdf:about="http://open-services.net/ns/config#branch">
